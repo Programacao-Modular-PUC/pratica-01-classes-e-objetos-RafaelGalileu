@@ -2,9 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package exercicio2;
+package parte2;
 
 import java.util.Scanner;
+
+import java.util.Calendar;
 
 /**
  *
@@ -21,6 +23,11 @@ public class Main {
         
         Pessoa pessoa = new Pessoa();
         
+        Calendar c = Calendar.getInstance();
+        
+        int dia = c.get(Calendar.DAY_OF_MONTH);       
+        int mes = c.get(Calendar.MONTH);
+        int ano = c.get(Calendar.YEAR);
         
         double IMC;
         String FMC;
