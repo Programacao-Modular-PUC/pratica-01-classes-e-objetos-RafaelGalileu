@@ -4,6 +4,8 @@
  */
 package parte2;
 
+import java.util.Calendar;
+
 /**
  *
  * @author RAFAEL
@@ -16,6 +18,7 @@ public class Pessoa {
     private double altura;
     private double peso;
     private double IMC;
+    private Data data_nascimento;
            
     public double CalculaIMC()
     {
@@ -57,6 +60,35 @@ public class Pessoa {
         }
         
     }
+    
+    public int calculaIdade(Data data_nascimento)
+    {
+        Calendar hoje = Calendar.getInstance();
+        
+        int diaAtual = hoje.get(Calendar.DAY_OF_MONTH);
+        int mesAtual = hoje.get(Calendar.MONTH);
+        int anoAtual = hoje.get(Calendar.YEAR);
+        
+        int idade = anoAtual - data_nascimento.getAno();
+        
+        if (mesAtual < data_nascimento.getMes())
+        {
+            idade --;
+        }
+        else if (mesAtual == data_nascimento.getMes())
+        {
+            if (diaAtual < data_nascimento.getDia())
+            {
+                idade--;
+            }
+        }
+        
+        
+        
+        return idade;
+        
+    }
+    
     
     /**
      * @return the nome
@@ -140,6 +172,20 @@ public class Pessoa {
      */
     public void setIMC(double IMC) {
         this.IMC = IMC;
+    }
+
+    /**
+     * @return the data_nascimento
+     */
+    public Data getData_nascimento() {
+        return data_nascimento;
+    }
+
+    /**
+     * @param data_nascimento the data_nascimento to set
+     */
+    public void setData_nascimento(Data data_nascimento) {
+        this.data_nascimento = data_nascimento;
     }
     
         
